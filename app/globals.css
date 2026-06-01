@@ -1,0 +1,287 @@
+@import "tailwindcss";
+
+@variant dark (&:where(.dark, .dark *));
+
+/* ──────────────────────────────────────────────────────────────────────────
+   ALETHEIA — Design System
+   Herdado do Academic_Dashboard (felipedml/Academic_Dashboard):
+   paleta ouro/oliva/slate, glass panels, ambient blobs, light/dark.
+   ────────────────────────────────────────────────────────────────────────── */
+:root {
+  --color-brand-dark:    #1E2E38;   /* Primário escuro e definido para o modo light */
+  --color-brand-orange:  #B4861F;   /* Ouro/âmbar de alto contraste no modo light */
+  --color-brand-accent:  #5F613F;   /* Verde oliva escuro de boa legibilidade */
+  --color-brand-light:   #F5F4EE;   /* Fundo areia que contrasta com textos escuros */
+  --color-text-body:     #0D1527;   /* Slate-950 — contraste super nítido no light */
+  --color-text-muted:    #3E4E59;   /* Slate-700 — muito mais visível que cinzas murchos */
+  --color-border:        rgba(15,23,42,0.18);
+  --color-surface:       rgba(255,255,255,0.85);
+  --color-shadow:        rgba(15,23,42,0.08);
+  --color-shadow-accent: rgba(180,134,31,0.15);
+}
+
+.dark {
+  --color-brand-dark:    #E2E8F0;   /* Slate-205 — legível em fundos escuros */
+  --color-brand-orange:  #F5C25F;   /* Dourado radiante de excelente contraste no escuro */
+  --color-brand-accent:  #A4A679;   /* Verde-oliva pastel mais legível */
+  --color-brand-light:   #030712;   /* Fundo super escuro para profundidade */
+  --color-text-body:     #F9FAFB;   /* Quase branco puro */
+  --color-text-muted:    #CBD5E1;   /* Slate-300 — ideal para textos secundários */
+  --color-border:        rgba(255,255,255,0.1);
+  --color-surface:       rgba(17,24,39,0.92);
+  --color-shadow:        rgba(0,0,0,0.5);
+  --color-shadow-accent: rgba(245,194,95,0.15);
+}
+
+body {
+  background-color: var(--color-brand-light);
+  color: var(--color-text-body);
+  font-family: 'Inter', sans-serif;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* Tipografia ───────────────────────────────────────────────────────────── */
+.font-heading {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+.font-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.text-gradient {
+  background: linear-gradient(to right,
+    var(--color-brand-dark) 0%,
+    var(--color-brand-accent) 45%,
+    var(--color-brand-orange) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glass panels ─────────────────────────────────────────────────────────── */
+.glass-panel {
+  background: var(--color-surface);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--color-border);
+  box-shadow: 0 8px 32px var(--color-shadow);
+  transition: all 0.3s ease;
+}
+.glass-panel:hover {
+  border-color: rgba(216,166,60,0.3);
+  box-shadow: 0 12px 36px var(--color-shadow-accent);
+}
+
+.animated-glow-border {
+  position: relative;
+  z-index: 1;
+}
+.animated-glow-border::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  background: linear-gradient(45deg,
+    var(--color-brand-dark),
+    var(--color-brand-accent),
+    var(--color-brand-orange),
+    var(--color-brand-dark));
+  background-size: 200% 200%;
+  animation: glow-border 4s ease infinite;
+  z-index: -1;
+  opacity: 0.55;
+}
+@keyframes glow-border {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Ambient canvas blobs ─────────────────────────────────────────────────── */
+.ambient-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.blob {
+  position: absolute;
+  filter: blur(95px);
+  border-radius: 50%;
+  opacity: 0.35;
+}
+.blob-1 {
+  top: -10%; left: -10%;
+  width: 50vw; height: 50vw;
+  background: var(--color-brand-accent);
+  animation: float-blob-1 25s ease-in-out infinite alternate;
+}
+.blob-2 {
+  bottom: -20%; right: -10%;
+  width: 60vw; height: 60vw;
+  background: var(--color-brand-orange);
+  animation: float-blob-2 30s ease-in-out infinite alternate-reverse;
+}
+.blob-3 {
+  top: 35%; left: 45%;
+  width: 40vw; height: 40vw;
+  background: var(--color-brand-dark);
+  opacity: 0.15;
+  animation: float-blob-1 28s ease-in-out infinite alternate;
+}
+@keyframes float-blob-1 {
+  0%   { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(6%, 8%) scale(1.15); }
+}
+@keyframes float-blob-2 {
+  0%   { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(-8%, -5%) scale(1.08); }
+}
+
+/* Buttons & badges ─────────────────────────────────────────────────────── */
+.btn-primary {
+  background: var(--color-brand-orange);
+  color: #04050A;
+  padding: 12px 24px;
+  border-radius: 0.75rem;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.btn-primary:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 30px var(--color-shadow-accent);
+}
+.btn-accent {
+  background: rgba(180,134,31,0.1);
+  color: var(--color-brand-orange);
+  padding: 12px 24px;
+  border-radius: 0.75rem;
+  font-weight: 700;
+  border: 1px solid rgba(180,134,31,0.25);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.btn-accent:hover {
+  background: rgba(180,134,31,0.2);
+  transform: translateY(-1px);
+}
+.badge {
+  padding: 2px 8px;
+  border-radius: 9999px;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+.badge-oa     { background: rgba(34,197,94,0.1);  color: #22c55e; }
+.badge-paywall{ background: rgba(239,68,68,0.1);  color: #ef4444; }
+
+/* ──────────────────────────────────────────────────────────────────────────
+   Aletheia — utilitários específicos (landing + console)
+   ────────────────────────────────────────────────────────────────────────── */
+
+/* Linhas de grade do hero, mascaradas no centro */
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--color-border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-border) 1px, transparent 1px);
+  background-size: 100px 100px;
+  -webkit-mask-image: radial-gradient(ellipse 90% 70% at 50% 50%, black 20%, transparent 100%);
+          mask-image: radial-gradient(ellipse 90% 70% at 50% 50%, black 20%, transparent 100%);
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+/* Brilho central que "respira" atrás do título */
+.hero-glow {
+  position: absolute;
+  top: 12%; left: 50%;
+  transform: translateX(-50%);
+  width: 700px; height: 500px;
+  background: radial-gradient(ellipse, rgba(180,134,31,0.18) 0%, transparent 65%);
+  pointer-events: none;
+  animation: breathe 5s ease-in-out infinite;
+}
+@keyframes breathe {
+  0%,100% { opacity: .5; transform: translateX(-50%) scale(1); }
+  50%     { opacity: 1;  transform: translateX(-50%) scale(1.08); }
+}
+
+/* Separador horizontal sutil */
+.sep {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-border), transparent);
+}
+
+/* Entrada suave dos elementos do hero */
+.rise { animation: rise .9s ease both; }
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Linha de destaque no topo de cards no hover */
+.top-line-card { position: relative; overflow: hidden; }
+.top-line-card::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-brand-orange), transparent);
+  opacity: 0;
+  transition: opacity .25s;
+}
+.top-line-card:hover::after { opacity: 1; }
+
+/* Setas da chain de fallback do orquestrador */
+.fb-line {
+  position: relative;
+  padding-left: 14px;
+}
+.fb-line::before {
+  content: '↳';
+  position: absolute;
+  left: 0;
+  color: var(--color-brand-orange);
+  opacity: 0.55;
+}
+
+/* Scrollbars enxutas */
+.hide-scrollbar::-webkit-scrollbar { display: none; }
+.hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: 3px; }
+
+/* Inputs/areas do console e formulários */
+.field {
+  width: 100%;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-body);
+  border-radius: 0.625rem;
+  padding: 10px 14px;
+  font-size: 13px;
+  outline: none;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.field:focus {
+  border-color: rgba(180,134,31,0.5);
+  box-shadow: 0 0 0 3px var(--color-shadow-accent);
+}
+.field::placeholder { color: var(--color-text-muted); opacity: 0.6; }
+select.field option { background: var(--color-brand-light); color: var(--color-text-body); }
+
+/* Rótulo mono em maiúsculas usado em formulários e seções */
+.label-mono {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
